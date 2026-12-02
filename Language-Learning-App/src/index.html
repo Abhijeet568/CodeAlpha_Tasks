@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Language Learning App</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="container">
+  <header class="app-header">
+    <h1>Language Learning App</h1>
+    <div class="top-controls">
+      <select id="language-select" aria-label="Select Language">
+        <option value="es">Spanish</option>
+        <option value="fr">French</option>
+        <option value="de">German</option>
+      </select>
+      <div class="progress-badge" id="progress-badge">Learned: 0 / 12</div>
+    </div>
+  </header>
+
+  <!-- Mode Switcher -->
+  <div class="mode-tabs">
+    <button id="learn-tab" class="tab-btn active">Daily Lessons</button>
+    <button id="quiz-tab" class="tab-btn">Practice Quiz</button>
+  </div>
+
+  <!-- Category Filter -->
+  <div class="category-bar">
+    <button class="cat-btn active" data-category="all">All</button>
+    <button class="cat-btn" data-category="vocabulary">Vocabulary</button>
+    <button class="cat-btn" data-category="phrases">Phrases</button>
+    <button class="cat-btn" data-category="grammar">Grammar</button>
+  </div>
+
+  <!-- LESSON / FLASHCARD SECTION -->
+  <section id="learn-section">
+    <p id="card-counter" class="counter-text">Lesson 1 of 12</p>
+
+    <div class="card-scene">
+      <div class="flashcard" id="flashcard">
+        <div class="card-face card-front">
+          <span class="badge" id="card-category">Vocabulary</span>
+          <h2 id="target-word">Hola</h2>
+          <p id="phonetic-text" class="phonetic">/OH-lah/</p>
+          <button type="button" id="speak-btn" class="speak-btn">🔊 Listen</button>
+        </div>
+        <div class="card-face card-back">
+          <span class="badge">Translation</span>
+          <h2 id="translated-word">Hello</h2>
+          <p id="grammar-note" class="note">Standard greeting used at any time of day.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="action-buttons">
+      <button id="prev-btn">Previous</button>
+      <button id="flip-btn" class="primary-btn">Show Translation</button>
+      <button id="next-btn">Next</button>
+    </div>
+
+    <div class="mastery-bar">
+      <button id="learned-btn" class="success-btn">✓ Mark as Learned</button>
+      <button id="reset-progress-btn" class="danger-btn">Reset Progress</button>
+    </div>
+  </section>
+
+  <!-- QUIZ SECTION -->
+  <section id="quiz-section" class="hidden">
+    <div id="quiz-box">
+      <div class="quiz-header">
+        <span id="quiz-progress">Question 1 of 5</span>
+        <span id="quiz-score">Score: 0</span>
+      </div>
+
+      <div class="quiz-question-card">
+        <p class="quiz-prompt">Select the correct English meaning:</p>
+        <h2 id="quiz-word">Hola</h2>
+        <button type="button" id="quiz-speak-btn" class="speak-btn">🔊 Pronounce</button>
+      </div>
+
+      <div id="quiz-options" class="quiz-options"></div>
+
+      <p id="quiz-feedback" class="quiz-feedback"></p>
+      <button id="next-question-btn" class="primary-btn hidden">Next Question</button>
+    </div>
+
+    <div id="quiz-result" class="quiz-result hidden">
+      <h2>Quiz Complete!</h2>
+      <p id="final-score-text">You scored 4 out of 5 (80%)</p>
+      <p id="best-score-text" class="best-score">Best Score: 80%</p>
+      <button id="restart-quiz-btn" class="primary-btn">Take Another Quiz</button>
+    </div>
+  </section>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
